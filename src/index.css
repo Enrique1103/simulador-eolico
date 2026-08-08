@@ -1,0 +1,80 @@
+:root {
+  /* Azul acero + verde de pradera — el "chrome" de la interfaz (header,
+     fondos de card, bordes) se apoya en estos dos acentos en vez de un
+     gris neutro, para que se sienta cohesivo con la escena 3D de energía
+     eólica en vez de un formulario aparte. */
+  --text: #3c5568;
+  --text-h: #1f3547;
+  --bg: #eef4f0;
+  --panel-bg: #fbfbf5;
+  --panel-bg-muted: #f1f6f0;
+  --border: #d7e2da;
+  --accent: #2c5f7c;
+  --accent-soft: rgba(44, 95, 124, 0.12);
+  --accent-green: #3f8a52;
+  --accent-green-soft: rgba(63, 138, 82, 0.12);
+
+  /* Colores por estado */
+  --status-generando: #2f8f5b;
+  --status-generando-bg: rgba(47, 143, 91, 0.14);
+  --status-motor: #b23a2c;
+  --status-motor-bg: rgba(178, 58, 44, 0.14);
+  --status-desconectado: #a9762f;
+  --status-desconectado-bg: rgba(169, 118, 47, 0.14);
+
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  font: 16px/1.45 var(--font-display);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #cdd3d6;
+    --text-h: #f2efe8;
+    --bg: #141a17;
+    --panel-bg: #1d2420;
+    --panel-bg-muted: #181e1a;
+    --border: #2c3a33;
+    --accent: #7fa9c4;
+    --accent-soft: rgba(127, 169, 196, 0.14);
+    --accent-green: #5fbd78;
+    --accent-green-soft: rgba(95, 189, 120, 0.16);
+
+    --status-generando: #4fbf82;
+    --status-generando-bg: rgba(79, 191, 130, 0.16);
+    --status-motor: #e2695a;
+    --status-motor-bg: rgba(226, 105, 90, 0.16);
+    --status-desconectado: #d9a856;
+    --status-desconectado-bg: rgba(217, 168, 86, 0.14);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+/* Cifras que cambian en vivo: monoespaciadas y con figuras tabulares para
+   que no salten de ancho al cambiar de dígitos. */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

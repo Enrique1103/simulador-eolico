@@ -1,0 +1,355 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 20px 28px 14px;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent), var(--accent-green)) 1;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.75;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  min-height: 0;
+}
+
+.scene-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 480px;
+}
+
+.side-panel {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: left;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+/* Wind slider */
+.wind-slider label {
+  display: block;
+  font-size: 13px;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+.wind-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.wind-value {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+/* Output panel — la potencia activa es el número protagonista; todo lo
+   demás en esta tarjeta tiene que pesar menos que ella. */
+.estado-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.estado-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: estado-pulse 1.8s ease-out infinite;
+}
+
+@keyframes estado-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estado-dot {
+    animation: none;
+  }
+}
+
+.estado-generando {
+  background: var(--status-generando-bg);
+  color: var(--status-generando);
+}
+
+.estado-desconectado {
+  background: var(--status-desconectado-bg);
+  color: var(--status-desconectado);
+}
+
+.estado-modo_motor {
+  background: var(--status-motor-bg);
+  color: var(--status-motor);
+}
+
+.alerta-timing {
+  background: var(--status-desconectado-bg);
+  border: 1px solid var(--status-desconectado);
+  color: var(--status-desconectado);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.alerta-proteccion {
+  background: var(--status-motor-bg);
+  border: 1px solid var(--status-motor);
+  color: var(--status-motor);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.power-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0 16px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--accent-green);
+}
+
+.power-hero-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.65;
+}
+
+.power-hero-value {
+  font-size: clamp(32px, 6vw, 40px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.power-hero-unit {
+  font-size: 0.4em;
+  font-weight: 600;
+  margin-left: 6px;
+  opacity: 0.7;
+}
+
+.output-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+}
+
+.output-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.output-label {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.output-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+/* Spec sheet — pesa menos que las salidas en vivo: tipografía chica,
+   fondo apagado, colapsable con <details>. */
+.spec-sheet {
+  background: var(--panel-bg-muted);
+  padding: 10px 16px;
+}
+
+.spec-sheet summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.85;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.spec-sheet summary::-webkit-details-marker {
+  display: none;
+}
+
+.spec-sheet summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 6px;
+  transition: transform 0.15s ease;
+}
+
+.spec-sheet[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.spec-sheet-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  opacity: 0.6;
+  line-height: 1.4;
+}
+
+.spec-sheet dl {
+  margin: 8px 0 0;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row dt,
+.spec-row-editable label {
+  opacity: 0.65;
+}
+
+.spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.spec-input-group {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.spec-input-group input {
+  width: 4.5em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-h);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  border-bottom: 1px dashed var(--border);
+  padding: 2px 4px;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+  /* Sin spinners nativos: los reemplaza el estilo propio de foco. */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.spec-input-group input::-webkit-inner-spin-button,
+.spec-input-group input::-webkit-outer-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.spec-input-group input:hover {
+  border-bottom-color: var(--accent);
+}
+
+.spec-input-group input:focus {
+  outline: none;
+  border-bottom: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.spec-unit {
+  opacity: 0.55;
+  min-width: 2.4em;
+}
+
+.spec-reset {
+  display: block;
+  margin: 12px 0 2px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    flex-direction: column;
+  }
+  .side-panel {
+    flex: none;
+  }
+}
