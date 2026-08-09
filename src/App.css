@@ -349,7 +349,22 @@
   .app-main {
     flex-direction: column;
   }
+
+  /* En columna, el "main axis" del flex pasa a ser el vertical: si la
+     escena mantiene flex:1 1 auto, se estira para llenar el resto del
+     alto de viewport heredado de .app-layout (min-height:100vh) en vez
+     de ocupar solo lo que su contenido necesita — eso es el espacio en
+     blanco enorme. Se le fija un tamaño propio vía aspect-ratio y se
+     saca del reparto de espacio flexible. */
+  .scene-wrapper {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+  }
+
   .side-panel {
     flex: none;
+    width: 100%;
   }
 }
